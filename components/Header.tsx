@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { config } from '@/lib/config';
 import { supabaseServer } from '@/lib/supabase';
 import HeaderAuthActions from './HeaderAuthActions';
+import PlatformFullscreen from './PlatformFullscreen';
 
 export default async function Header() {
   // Dok je autentikacija umirovljena, sesija se uopće ne dohvaća — nema
@@ -31,6 +32,7 @@ export default async function Header() {
         <Link href="/zavrsna-provjera">Završna provjera</Link>
         <Link href="/izvori">Izvori</Link>
         <Link href="/o-prirucniku">O priručniku</Link>
+        <PlatformFullscreen />
       </nav>
       {config.authEnabled && email && <HeaderAuthActions email={email} />}
     </header>
